@@ -1,0 +1,21 @@
+10 MEMORY &3FFF
+20 MODE 1:BORDER 0:INK 0,0:INK 1,26:INK 2,24:INK 3,20:PEN 2
+30 PRINT"CRTC LAB  -  Claude & LambdaMikel 2026":PRINT
+40 PEN 1:PRINT"A see-through layer made by CRTC R8":PRINT
+50 PRINT"For CRTC TYPE 0 only. Other types show"
+60 PRINT"no layer or no picture at all.":PRINT
+70 PEN 3:PRINT"1  The demo: text pages, light beam"
+80 PRINT"2  The glass disc"
+90 PRINT"3  The short example, 12 seconds"
+100 PRINT"4  Which CRTC type is in this CPC?"
+110 PEN 1:PRINT:PRINT"Press 1 to 4"
+120 k$=INKEY$:IF k$<"1" OR k$>"4" THEN 120
+130 ON VAL(k$) GOTO 140,170,190,210
+140 LOAD"INTRO.BIN",&4000:CALL &4000
+150 MODE 1:LOAD"BEAM.BIN",&4000:CALL &4000
+160 GOTO 20
+170 LOAD"GLASS.BIN",&4000:CALL &4000
+180 GOTO 20
+190 LOAD"SEETHRU.BIN",&4000:CALL &4000
+200 GOTO 20
+210 RUN"CRTCID.BAS"

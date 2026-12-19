@@ -1,0 +1,32 @@
+10 MEMORY &7FFF:MODE 1:BORDER 1
+20 LOAD"CRTCID.BIN",&8000
+30 CALL &8000
+40 r12=PEEK(&820C):r14=PEEK(&820E):r15=PEEK(&820F):r31=PEEK(&821F)
+50 sa=PEEK(&8220):so=PEEK(&8221):v=PEEK(&8222)+256*PEEK(&8223)
+60 n=PEEK(&8224):z=PEEK(&8225)
+70 a=0:IF r12=48 THEN a=1
+80 b=0:IF v<75 THEN b=1
+90 c=0:IF z<2 THEN c=1
+100 d=0:IF (sa AND 32)=0 AND (so AND 32)=32 AND (so AND 31)=0 THEN d=1
+105 e=0:IF a=1 AND PEEK(&8204)=r12 THEN e=1
+110 t$="? (unexpected mix)"
+120 IF a=1 AND b=1 AND c=1 AND d=0 AND e=0 THEN t$="0  (HD6845S or UM6845)"
+130 IF a=0 AND b=0 AND c=1 AND d=1 THEN t$="1  (UMC UM6845R)"
+140 IF a=0 AND b=0 AND c=0 AND d=0 THEN t$="2  (Motorola MC6845)"
+150 IF a=1 AND b=1 AND c=0 AND e=1 THEN t$="3 OR 4  (Amstrad ASIC)"
+160 s=0:GOSUB 300
+170 OPENOUT"RESULT.TXT":s=9:GOSUB 300:CLOSEOUT
+180 PRINT:PRINT"Saved as RESULT.TXT"
+190 END
+300 PRINT#s,"CRTC TYPE ";t$
+310 PRINT#s
+320 PRINT#s,"R12 readable   ";a;"  value";r12
+330 PRINT#s,"Short VSYNC    ";b;"  count";v
+340 PRINT#s,"R3=0 no HSYNC  ";c;"  ints";z;"of";n
+350 PRINT#s,"Status port    ";d;"  and ";HEX$(sa,2);" or ";HEX$(so,2)
+355 PRINT#s,"R4 mirrors R12 ";e
+360 PRINT#s,"R14 R15 R31     ";HEX$(r14,2);" ";HEX$(r15,2);" ";HEX$(r31,2)
+370 PRINT#s:PRINT#s,"Registers 0-31 as read:"
+380 FOR i=0 TO 31:PRINT#s,HEX$(PEEK(&8200+i),2);" ";
+390 IF (i AND 7)=7 THEN PRINT#s
+400 NEXT:RETURN

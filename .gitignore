@@ -1,0 +1,10 @@
+build/
+notes/
+photos/
+tools/config.local.sh
+__pycache__/
+log/*.mp4
+log/*.mkv
+log/master/
+log/0011-job_skew1/
+log/0012-job_skew2/

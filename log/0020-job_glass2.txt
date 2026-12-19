@@ -1,0 +1,2 @@
+2026-12-19 12:38:35 job 20 job_glass2 state done
+64 6f 6e 65
