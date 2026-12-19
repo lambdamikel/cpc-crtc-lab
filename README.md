@@ -2,10 +2,11 @@
 
 **Can an AI find something new in a chip that people have explored for 40 years?**
 
-[![The demo, filmed from the CPC's monitor](images/beam.gif)](https://github.com/lambdamikel/cpc-crtc-lab/releases/latest)
+[![The demo, filmed from the CPC's monitor](images/beam.gif)](https://www.youtube.com/watch?v=T3083oK_3bw)
 
 *A real Schneider CPC 464 with a CRTC type 0, filmed by the webcam that was used for the experiment. The light beam and its mirror image are
-not drawn. They are the border, let through by two writes to CRTC register 8 in every line. Click the picture for the video with sound.*
+not drawn. They are the border, let through by two writes to CRTC register 8 in every line. Click the picture for the
+[video with sound on YouTube](https://www.youtube.com/watch?v=T3083oK_3bw)* (also as a file in the [release](https://github.com/lambdamikel/cpc-crtc-lab/releases/latest)).
 
 On a CPC forum somebody claimed that an AI can never come up with a new CRTC trick, because it cannot discover or invent anything. LambdaMikel
 disagreed, and set up an experiment: a real CPC, a cable to send programs into it, a camera on its monitor, and an AI (Claude) that writes
