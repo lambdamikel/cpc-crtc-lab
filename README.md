@@ -95,7 +95,7 @@ And this is what it looks like on the real machine: picture, half, solid, pictur
 
 ![Three levels in every line](images/example.png)
 
-*(The layer is bright yellow; the camera overexposes it to white.)* The complete program is [example/seethru.asm](example/seethru.asm), about 100 lines.
+*(The layer is bright yellow; the camera overexposes it to white.)* The complete program is [example/seethru.asm](example/seethru.asm), 85 lines.
 
 ### The controls
 
