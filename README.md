@@ -23,7 +23,7 @@ per line and does not touch the picture in RAM.
 If you know one, please open an issue, and it will be named here.
 
 Contents: [The setup](#the-setup) · [The trick](#the-trick) · [How new is it?](#how-new-is-it) ·
-[Compendium: open points, gaps and errors](#the-compendium-open-points-gaps-and-errors) · [What emulators get wrong](#what-mame-gets-wrong) ·
+[Compendium: open points, gaps and errors](#the-compendium-open-points-gaps-and-errors) · [What emulators show](#what-emulators-show) ·
 [What failed](#what-failed) · [Try it](#try-it) · [Limits](#limits) · [Credits](#credits)
 
 ---
@@ -154,7 +154,7 @@ far the best source there is. Without it, this experiment would not have been po
 | R8=#10/#20 delays the border of R1 by 1 or 2 characters | **known**, 19.2.3 |
 | Skew, switched at the right moment, removes the *single* border byte between two lines on CRTC 0 | **known**, 19.2.5 |
 | One-line frames with their own address for each line | **known**, 12.2.1 and others |
-| **R8=#10/#20 suppresses the whole R6=0 alternation** | **not found anywhere** |
+| **R8=#10/#20 suppresses the whole R6=0 alternation** | **not found anywhere**, nor in [two precise emulators](#what-emulators-show) |
 | **R8 alone steers three levels (picture, half, border) within the line** | **not found anywhere** |
 | **The use as a moving see-through layer over a picture** | **not found anywhere** |
 
@@ -173,7 +173,7 @@ All of this was measured on one CRTC 0. Job numbers refer to the [log](log/READM
 |---|---|---|
 | **18.3.2** R6 conflict | Describes the alternation and its cancelling by R6 | **Gap:** R8 skew cancels it too (jobs 16, 19, 24) |
 | **19.2** note | With BORDER ON the interlace bits are not considered; "requires further investigation" | **Not so on our CRTC 0:** with R8=#31 and #33 all interlace timing stays: the extra line and the half-line VSYNC (job 6) |
-| **19.2.2** "To be tested" | Can R8=#00 cancel a BORDER R6 that was reached under BORDER ON? | **No.** The border stays until the next frame, even if R6 is changed afterwards (job 46, picture below) |
+| **19.2.2** "To be tested" | Can R8=#00 cancel a BORDER R6 that was reached under BORDER ON? | **No.** The border stays until the next frame, even if R6 is changed afterwards (job 46, picture below). AMSpiriT and ACE-DL already behave like this |
 | **19.8.1** pseudo code | If ParityR6 is true, ParityFrame is *flipped* at the end of the frame | **Contradicts 19.5.2 and 19.6.1**, which say that ParityFrame *takes the value of* ParityR6. Our measurement supports those: with R6>R4 an odd parity stays odd, with an extra line in every frame, instead of flipping (job 6) |
 | **19.5.2** parity | There are several methods to select a parity; the one described is to detect it first | **One without detection:** R6=R4+1 with R5=0 gives even parity within one or two frames, from either start, and keeps it (job 7) |
 | **16.2.1** VSYNC area | The Gate Array shows black for 26 lines. 16.1: its counter counts HSYNCs of any length | **The consequence is not mentioned:** it is 26 *HSYNCs*. With 2 µs HSYNCs the black of an extra VSYNC in mid-screen shrinks to about 12 lines, or to 1 or 2 (jobs 13, 15) |
@@ -185,10 +185,38 @@ R6=10 reached meanwhile: it does not. 03: R6 back to 25 afterwards: still not.*
 
 ---
 
-## What MAME gets wrong
+## What emulators show
 
-Seen with MAME 0.285 on the way. Not a complaint: these are corner cases, and the real chip is hard to come by. But it shows why the experiment
-needed a real CPC: in MAME, the effect does not exist.
+The authors of precise emulators know the CRTC very well. If one of them showed the effect, it would be a strong hint that it was known before.
+So after the experiment we ran the same programs in AMSpiriT and ACE-DL, two emulators known for their accuracy, in their current versions and set
+to CRTC type 0, and in MAME, whose CPC has an HD6845S, also type 0:
+
+![The short example on the real CPC and in three emulators](images/emulators.png)
+
+| | Real CPC | AMSpiriT Lite 1.16.0 | ACE-DL (9 Dec 2026) | MAME 0.285 |
+|---|---|---|---|---|
+| R6=0 alternation (known) | yes | yes | yes | no, only border |
+| Window made with R6 (known) | yes | yes | yes | no |
+| R8=#30 gives solid border during the alternation | yes | yes | no | (all is border) |
+| **Skew switches the alternation off** | **yes** | **no** | **no** | no |
+| BORDER R6 stays after R8=#30 (19.2.2, job 46) | yes | yes | yes | yes, but R8=#30 itself does nothing |
+
+The light beam demo. On the real CPC, the skew keeps the picture clean outside the beam. Without that, the stripes cover everything:
+
+![The light beam demo on the real CPC and in three emulators](images/emulators-demo.png)
+
+The control tests (`jobs/controls.py`, job 24) show where the difference is. AMSpiriT and ACE-DL draw the window made with R6 like the real CPC.
+But the window made with R8 exists only on the real CPC, and only there does the skew make the R6 window disappear:
+
+![Three control tests on the real CPC and in three emulators](images/emulators-controls.png)
+
+So AMSpiriT and ACE-DL reproduce what is documented, and neither has the part that we did not find documented. That fits the idea that it was not
+widely known, but it proves nothing: an author may know it and not have built it in. The last row cuts the other way: our answer to the
+compendium's open question is what both emulators already do, so it was probably no news to their authors.
+
+### MAME
+
+Seen with MAME 0.285 on the way. Not a complaint: these are corner cases, and the real chip is hard to come by.
 
 - R6=0 on C4=C9=0: only border, no alternation.
 - R8: neither the skew nor BORDER ON has any effect.

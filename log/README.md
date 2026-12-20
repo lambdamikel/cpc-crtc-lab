@@ -92,3 +92,7 @@ Machine: Schneider CPC 464, BASIC 1.0, PARADOS 1.1 in ROM 7, LambdaSpeak AI card
   active under BORDER ON as well, and R8=#00 does not cancel it (CRTC 0, one run, 4 s per setup).
 - 0047, 0048: opening and demo filmed again with sound in a darker room.
 - The disc image was run in MAME as a CPC 464: every menu entry runs and returns (without the effect, MAME does not know it).
+- After the experiment, on the PC: seethru, controls, beam and r6under30 in ACE-DL (build 9 Dec 2026) and AMSpiriT Lite 1.16.0 (SDL), CRTC 0.
+  Both have the R6=0 alternation and the R6 window. Neither has the skew cancelling it: window 00 is striped over the whole line, 02 shows a
+  window where the real chip shows none. R8=#30 during the alternation: AMSpiriT border, ACE-DL no effect. r6under30: both like the real CPC.
+  MAME 0.285 as a CPC 464: 00 only border, 01 and 02 no window, R8=#30 ignored; r6under30: the border stays, as on the real CPC.
