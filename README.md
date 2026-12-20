@@ -19,10 +19,13 @@ alternation off completely, and that R8 can do so within a line, exact to one ch
 border colour: nothing (R8=#10 or #20), half (#00), solid (#30). The result is a see-through layer of almost any shape that costs two OUTs
 per line and does not touch the picture in RAM.
 
+**Checked on six CPCs.** The effect is there on all four CPC 464s with a CRTC type 0 that we could test. It is not there on type 1 and not on
+type 2, see [Other CPCs and CRTC types](#other-cpcs-and-crtc-types). So this is a trick for type 0 only.
+
 **What we claim, and what we don't.** We know of no earlier example. That is not proof that there is none: see [How new is it?](#how-new-is-it)
 If you know one, please open an issue, and it will be named here.
 
-Contents: [The setup](#the-setup) · [The trick](#the-trick) · [How new is it?](#how-new-is-it) ·
+Contents: [The setup](#the-setup) · [The trick](#the-trick) · [Other CPCs and CRTC types](#other-cpcs-and-crtc-types) · [How new is it?](#how-new-is-it) ·
 [Compendium: open points, gaps and errors](#the-compendium-open-points-gaps-and-errors) · [What emulators show](#what-emulators-show) ·
 [What failed](#what-failed) · [Try it](#try-it) · [Limits](#limits) · [Credits](#credits)
 
@@ -141,6 +144,30 @@ over the whole screen, let the rest of the frame fetch something else.
 
 ---
 
+## Other CPCs and CRTC types
+
+The first version of this page had one machine behind it. On the same evening LambdaMikel put five more on the bench, one after the other, with
+the same monitor and the same camera. The programs came from a ROM this time ([rom/TEST.ROM](rom/TEST.ROM)), which also determines the CRTC type.
+
+| Machine | CRTC | R6=0 alternation (known) | R8 switches it off (the trick) |
+|---|---|---|---|
+| Four CPC 464 | type 0 | yes | **yes, on all four** |
+| CPC 464, later cost-reduced board | type 1, UM6845R | no, solid border | no |
+| CPC 664 | type 2, MC6845 | yes | **no** |
+
+![The same control tests on CRTC types 0, 1 and 2](images/types.jpg)
+
+Type 2 is the best counter-check: it has the same alternation, but no skew function, and there R8 has no influence at all. In the third column
+(skew on all the time) the window is gone on type 0 and still there on type 2. In the fourth, R8 alone makes half, solid and half on type 0, and
+nothing on type 2. The window made with R6 works on both, as 18.3.2 of the compendium leads one to expect.
+
+Type 2 accepts one-line frames only under conditions (12.4, 15.6). In both emulators the original short example loses the picture there, so we did not
+run the original programs on the real CPC 664. Instead there is a version that respects the conditions, [jobs/type2.py](jobs/type2.py): R9 goes to 1 and
+back to 0 around the end of every HSYNC. The same version also ran on one of the type 0 machines, and the rows for types 0 and 2 both show it, so the
+difference is the chip and not the program. The type 1 machine ran only the original control tests (windows two characters further to the left).
+
+---
+
 ## How new is it?
 
 Chapter numbers refer to the [Amstrad CPC CRTC Compendium](https://shaker.logonsystem.eu/ACCC1.11-EN.pdf) 1.11 by Longshot / Logon System, by
@@ -167,7 +194,7 @@ like this may well sit in one, undocumented. People who know the scene are bette
 
 ## The compendium: open points, gaps and errors
 
-All of this was measured on one CRTC 0. Job numbers refer to the [log](log/README.md).
+All of this was measured on one CRTC 0, the first of the four. Job numbers refer to the [log](log/README.md).
 
 | Chapter | What it says | What we measured |
 |---|---|---|
@@ -214,6 +241,18 @@ So AMSpiriT and ACE-DL reproduce what is documented, and neither has the part th
 widely known, but it proves nothing: an author may know it and not have built it in. The last row cuts the other way: our answer to the
 compendium's open question is what both emulators already do, so it was probably no news to their authors.
 
+### Types 1 and 2
+
+The control tests, with the emulators set to the other types, against the real CPC 464 (type 1) and CPC 664 (type 2):
+
+| | AMSpiriT Lite 1.16.0 | ACE-DL (9 Dec 2026) |
+|---|---|---|
+| Type 1, six tests | all like the real CPC ([picture](log/cpc5/controls-real-amspirit-acedl.png)) | three alike; with R6=0 for the whole line, the border also covers the lines below the band |
+| Type 2, seven tests | all like the real CPC ([picture](log/cpc664/test4-real-amspirit-acedl.png)) | five alike; the window made with R6 is missing |
+
+So on types 1 and 2 we saw no difference at all between AMSpiriT and the real chips. On type 0 we saw one: there, R8=#10 and #20 do not switch the
+alternation off.
+
 ### MAME
 
 Seen with MAME 0.285 on the way. Not a complaint: these are corner cases, and the real chip is hard to come by.
@@ -250,20 +289,25 @@ RUN"DISC
 
 1 is the demo, 2 the glass disc, 3 the short example, 4 tells you the CRTC type. Other types will show no layer, a disturbed picture or none.
 
+Without a disc drive: [rom/TEST.ROM](rom/TEST.ROM) (16 KB) in any ROM box, as ROM 1 to 6. It shows the CRTC type at power-up and then waits for a key: 1 short
+example, 2 control tests, 3 light beam, 4 control tests in a form that also runs on types 1 and 2, SPACE for BASIC. On type 2 use only 4.
+
 | Path | |
 |---|---|
 | [example/seethru.asm](example/seethru.asm) | the trick, standalone and commented: start here |
 | [tools/mkbeam.py](tools/mkbeam.py), [tools/mkglass.py](tools/mkglass.py), [tools/mkintro.py](tools/mkintro.py) | generators of the demos (they write `src/job_*.asm`) |
 | [tools/mkdisc.sh](tools/mkdisc.sh) | builds everything; needs [RASM](https://github.com/EdouardBERGE/rasm), iDSK, Python 3 with NumPy and Pillow |
+| [tools/mkfield.sh](tools/mkfield.sh), [src/fieldrom.asm](src/fieldrom.asm) | builds the test ROM |
 | [log/](log/README.md) | the lab log: every program that ran (`.job`), what it returned (`.res`), pictures |
 | [jobs/](jobs), [src/](src), [tools/](tools) | test definitions, Z80 sources, lab tools |
 
 ## Limits
 
-- **One machine.** One CPC 464, one CRTC 0, one monitor. Type 0 covers two chips, HD6845S and UM6845; the compendium says that they
-  behave alike (4.2), but which of them is in this CPC was not checked.
-- **Other types are untested.** From the compendium: type 2 has the R6=0 alternation but no skew, so at best the R6 way works there. Types 3 and 4
-  have skew, but no R6 conflict during the line. Type 1 has neither.
+- **Type 0 only.** Four CPCs with type 0 show the effect; the one with type 1 and the one with type 2 do not. Types 3 and 4 are untested; from the
+  compendium, they have skew, but no R6 conflict during the line.
+- Type 0 covers two chips, HD6845S and UM6845. The compendium says that they behave alike (4.2). Which of them is in our four CPCs was not
+  checked, so it may be only one of the two.
+- Apart from the effect itself, the open points and gaps of the compendium listed above were measured on the first machine only.
 - The layer has the border colour, and its half level is a pattern of vertical stripes, one byte wide: 2 pixels in mode 0, 4 in mode 1.
 - With R1=64, the skew leaves one or two characters of border at the start of the line. The demo hides them with R2=51.
 - Two edges in one line are at least 4 µs apart, and the CPU is busy for the whole height of the band.

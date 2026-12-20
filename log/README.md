@@ -96,3 +96,32 @@ Machine: Schneider CPC 464, BASIC 1.0, PARADOS 1.1 in ROM 7, LambdaSpeak AI card
   Both have the R6=0 alternation and the R6 window. Neither has the skew cancelling it: window 00 is striped over the whole line, 02 shows a
   window where the real chip shows none. R8=#30 during the alternation: AMSpiriT border, ACE-DL no effect. r6under30: both like the real CPC.
   MAME 0.285 as a CPC 464: 00 only border, 01 and 02 no window, R8=#30 ignored; r6under30: the border stays, as on the real CPC.
+- **CPC 2, another CPC 464 of LambdaMikel (2026-12-19), CRTC type 0.** Run from src/fieldrom.asm (TEST.ROM, no disc), filmed; pictures in log/cpc2.
+  At first the card was not read reliably: random ROM numbers, broken disc commands. Cleaning the expansion port cured it; the ROM's check
+  of its own bytes says "all good". Type values: R12 30, VSYNC count 0032, interrupts 06/00, R4 00, R31 00; status port &BE00 reads FF (CPC 1: 78).
+  Short example: full | half | solid | full, as on CPC 1. Controls: 00, 01, 04, 05 window, 02 and 03 no window, as on CPC 1.
+  Later the same evening also the light beam (full 48 s, correct) and key 4 (jobs/type2.py, the version made for the CPC 664): test4-00 to 06, window in 00, 01,
+  04, 05, none in 02 and 03, and 06 shows half, solid, half. The card's disc drive still does not work reliably in this machine; the ROM does.
+  So the skew effect is not a property of one single chip. Chip maker and Gate Array number of both machines still unknown.
+- **CPC 3, another CPC 464 of LambdaMikel (2026-12-19), CRTC type 0.** The same ROM, now with the demo in it; pictures in log/cpc3. Card bytes all good.
+  Type values as CPC 1 (status port 78). Short example and all six controls as on CPC 1 and 2. Light beam correct; it ran 22 s, then the CPC
+  started anew (not known whether by hand); a second run lasted the full 48 s and returned to the menu. CPC 2 and 3 ran with BASIC 1.1; all these machines can be switched between BASIC 1.0 and 1.1,
+  so the BASIC version says nothing about the age of the machine.
+- **CPC 4, another CPC 464 of LambdaMikel (2026-12-19), CRTC type 0.** The same ROM; pictures in log/cpc4. Card bytes all good. Status port FF, as CPC 2.
+  Short example, all six controls and the light beam as on CPC 1 and 3.
+- **CPC 5, another CPC 464 of LambdaMikel, a later cost-reduced board (power and monitor sockets on the left), CRTC type 1, UM6845R (2026-12-19).**
+  The same ROM; pictures in log/cpc5. Card bytes all good. Type values 00 0066 06 00 00 20 00 FF: R12 not readable, VSYNC always 16 lines, status port
+  only bit 5, R31 reads FF. Short example: the whole screen border colour, as both emulators showed for type 1 before the test. Controls: 00, 04, 05 (R6=0 for
+  the whole line): all border. 01 (R6=0 only in the window): solid border from the window's left edge to the end of the line, also after R6 is set back to 1;
+  02, the same with R8=10: no difference to 01, so no skew. 03 (R6 not 0): plain picture. Light beam: the whole screen in the beam's changing colour.
+  No alternation and no see-through layer anywhere. Every program returned to the menu.
+  The same controls in the emulators set to type 1 (log/cpc5/controls-real-amspirit-acedl.png; rows: CPC 5, AMSpiriT Lite 1.16.0, ACE-DL 9 Dec 2026): AMSpiriT
+  agrees with CPC 5 in all six, down to the short dashed line in 05. ACE-DL agrees in 01, 02 and 03; in 00, 04 and 05 its border also covers the lines below,
+  where CPC 5 and AMSpiriT show the picture and the text again.
+- **CPC 664 of LambdaMikel, CRTC type 2, MC6845 (2026-12-19).** Type values 00 0066 06 06 FF FF 00 00 (R3=0 still gives an HSYNC). Card bytes all good.
+  The type 0 programs lose the picture on type 2 (seen in two emulators, so not run here): one-line frames need C9<>R9 on the last character of every HSYNC, and
+  the short example's HSYNC runs over into C0=0 (compendium 12.4, 15.6). jobs/type2.py takes care of both; it is key 4 of the test ROM and runs on types 0, 1 and 2.
+  Pictures in log/cpc664. 00, 04, 05: the alternation in the whole line, R8 makes no window. 01, 02: the R6 window is there with R8=00 and with R8=10 alike.
+  03: plain picture. 06 (R8 10 00 30 00 10): the alternation everywhere, no levels. So type 2 has the alternation, as the compendium says, and R8 has no influence on it.
+  test4-real-amspirit-acedl.png: AMSpiriT agrees in all seven. ACE-DL agrees in five; in 01 and 02 it shows no window where the real chip has one.
+  The emulator pictures were made before the test.
