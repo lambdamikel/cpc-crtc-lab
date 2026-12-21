@@ -20,7 +20,8 @@ border colour: nothing (R8=#10 or #20), half (#00), solid (#30). The result is a
 per line and does not touch the picture in RAM.
 
 **Checked on seven CPCs.** The effect is there on all four CPC 464s with a CRTC type 0 that we could test. It is not there on type 1 (two CPCs) and not on
-type 2 (one CPC), see [Other CPCs and CRTC types](#other-cpcs-and-crtc-types). So this is a trick for type 0 only.
+type 2 (one CPC), see [Other CPCs and CRTC types](#other-cpcs-and-crtc-types). A forum reader found the same on type 4 and on another type 1.
+So this is a trick for type 0 only. What the CPC community said: [Reactions from the CPC community](#reactions-from-the-cpc-community).
 
 **What we claim, and what we don't.** We know of no earlier example. That is not proof that there is none: see [How new is it?](#how-new-is-it)
 If you know one, please open an issue, and it will be named here.
@@ -154,6 +155,7 @@ the same monitor and the same camera. The programs came from a ROM this time ([r
 | Four CPC 464 | type 0 | yes | **yes, on all four** |
 | Two CPC 464, one with the later cost-reduced board, one rebuilt as a portable | type 1, UM6845R | no, solid border | no, on both |
 | CPC 664 | type 2, MC6845 | yes | **no** |
+| CPCs of TheRewk, [reported on the forum](https://forum.cpcwiki.eu/t/743/660) | type 4 and type 1 | not reported | no, on both |
 
 ![The same control tests on CRTC types 0, 1 and 2](images/types.jpg)
 
@@ -188,7 +190,30 @@ far the best source there is. Without it, this experiment would not have been po
 **How we searched, and where we could not.** The compendium's chapters 8 to 29 were read. Beyond that there were about a dozen
 web searches. Three pages that matter could not be read, because their sites refuse automated readers: CPCWiki's *CRTC* page (only excerpts in
 search results were seen), and *The mighty CRTC 6845* and the *WACCI* CRTC course on CPCrulez. Demos were not searched at all: an effect
-like this may well sit in one, undocumented. People who know the scene are better judges than we are.
+like this may well sit in one, undocumented. People who know the scene are better judges than we are. So far (21 December 2026) no one in
+the forum thread, the compendium's author included, has named an earlier example; see the next section.
+
+---
+
+## Reactions from the CPC community
+
+The result was posted in the CPCWiki forum, in the thread where the question had come up
+([post 651](https://forum.cpcwiki.eu/t/743/651), with the emulator comparison in [post 652](https://forum.cpcwiki.eu/t/743/652)). The replies of the first day:
+
+- **Longshot**, the author of the CRTC Compendium, congratulated and called the disruptive effect of R8 on R6 "very interesting":
+  "Like any new technique, its scope of application remains to be explored." Before our tests on other machines he expected it to be
+  exclusive to CRTC 0: types 0 and 2 both have the DISPEN conflict with R6=0, but type 2 lacks the SKEWDISP function that counteracts it.
+  The CPC 664 then showed exactly that ([post 655](https://forum.cpcwiki.eu/t/743/655)).
+- **TheRewk** ran our programs on his own machines: no effect on a CRTC 4 (CPC Plus), and none on a CRTC 1. That is the first test of the
+  type limits by someone else, and the first on type 4 ([653](https://forum.cpcwiki.eu/t/743/653), [660](https://forum.cpcwiki.eu/t/743/660)).
+- **ASiC**, who had held that an AI could not find a new CRTC trick: "OK, I was wrong and thanks for the proof". He added that he finds
+  human creativity more interesting to watch than an AI at a webcam ([656](https://forum.cpcwiki.eu/t/743/656)).
+- **prodatron**: "Congratulation, Michael! TBH I was sure, that AI is able to find new CRTC tricks, which haven't been discovered or used
+  before, thanks for the proof!" ([654](https://forum.cpcwiki.eu/t/743/654))
+
+The thread also has sceptical voices about software made with AI in general ([657](https://forum.cpcwiki.eu/t/743/657)); no reply so far disputes the measurements.
+What is still missing is a check of the effect itself by someone else: nobody has yet run it on a type 0 CPC of their own. The test ROM in
+[Try it](#try-it) needs no disc, and results are welcome as an issue.
 
 ---
 
@@ -303,8 +328,8 @@ example, 2 control tests, 3 light beam, 4 control tests in a form that also runs
 
 ## Limits
 
-- **Type 0 only.** Four CPCs with type 0 show the effect; the two with type 1 and the one with type 2 do not. Types 3 and 4 are untested; from the
-  compendium, they have skew, but no R6 conflict during the line.
+- **Type 0 only.** Four CPCs with type 0 show the effect; the two with type 1 and the one with type 2 do not. Type 4 shows no effect either, as
+  TheRewk reported on the forum; type 3 is untested. From the compendium, both have skew, but no R6 conflict during the line.
 - Type 0 covers two chips, HD6845S and UM6845. The compendium says that they behave alike (4.2). Which of them is in our four CPCs was not
   checked, so it may be only one of the two.
 - Apart from the effect itself, the open points and gaps of the compendium listed above were measured on the first machine only.
