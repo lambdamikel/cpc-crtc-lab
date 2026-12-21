@@ -97,11 +97,12 @@ Machine: Schneider CPC 464, BASIC 1.0, PARADOS 1.1 in ROM 7, LambdaSpeak AI card
   window where the real chip shows none. R8=#30 during the alternation: AMSpiriT border, ACE-DL no effect. r6under30: both like the real CPC.
   MAME 0.285 as a CPC 464: 00 only border, 01 and 02 no window, R8=#30 ignored; r6under30: the border stays, as on the real CPC.
 - **CPC 2, another CPC 464 of LambdaMikel (2026-12-19), CRTC type 0.** Run from src/fieldrom.asm (TEST.ROM, no disc), filmed; pictures in log/cpc2.
-  At first the card was not read reliably: random ROM numbers, broken disc commands. Cleaning the expansion port cured it; the ROM's check
+  At first the card was not read reliably: random ROM numbers. Cleaning the expansion port cured that; the ROM's check
   of its own bytes says "all good". Type values: R12 30, VSYNC count 0032, interrupts 06/00, R4 00, R31 00; status port &BE00 reads FF (CPC 1: 78).
   Short example: full | half | solid | full, as on CPC 1. Controls: 00, 01, 04, 05 window, 02 and 03 no window, as on CPC 1.
   Later the same evening also the light beam (full 48 s, correct) and key 4 (jobs/type2.py, the version made for the CPC 664): test4-00 to 06, window in 00, 01,
-  04, 05, none in 02 and 03, and 06 shows half, solid, half. The card's disc drive still does not work reliably in this machine; the ROM does.
+  04, 05, none in 02 and 03, and 06 shows half, solid, half. The card's disc drive hung in this machine; the ROM worked. That was the card's firmware, not this CPC:
+  a timing race in how it watched for writes, found and fixed on 2026-12-21 (since then CAT works there).
   So the skew effect is not a property of one single chip. Chip maker and Gate Array number of both machines still unknown.
 - **CPC 3, another CPC 464 of LambdaMikel (2026-12-19), CRTC type 0.** The same ROM, now with the demo in it; pictures in log/cpc3. Card bytes all good.
   Type values as CPC 1 (status port 78). Short example and all six controls as on CPC 1 and 2. Light beam correct; it ran 22 s, then the CPC
