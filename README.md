@@ -19,8 +19,8 @@ alternation off completely, and that R8 can do so within a line, exact to one ch
 border colour: nothing (R8=#10 or #20), half (#00), solid (#30). The result is a see-through layer of almost any shape that costs two OUTs
 per line and does not touch the picture in RAM.
 
-**Checked on six CPCs.** The effect is there on all four CPC 464s with a CRTC type 0 that we could test. It is not there on type 1 and not on
-type 2, see [Other CPCs and CRTC types](#other-cpcs-and-crtc-types). So this is a trick for type 0 only.
+**Checked on seven CPCs.** The effect is there on all four CPC 464s with a CRTC type 0 that we could test. It is not there on type 1 (two CPCs) and not on
+type 2 (one CPC), see [Other CPCs and CRTC types](#other-cpcs-and-crtc-types). So this is a trick for type 0 only.
 
 **What we claim, and what we don't.** We know of no earlier example. That is not proof that there is none: see [How new is it?](#how-new-is-it)
 If you know one, please open an issue, and it will be named here.
@@ -146,13 +146,13 @@ over the whole screen, let the rest of the frame fetch something else.
 
 ## Other CPCs and CRTC types
 
-The first version of this page had one machine behind it. On the same evening LambdaMikel put five more on the bench, one after the other, with
+The first version of this page had one machine behind it. On the same evening LambdaMikel put six more on the bench, one after the other, with
 the same monitor and the same camera. The programs came from a ROM this time ([rom/TEST.ROM](rom/TEST.ROM)), which also determines the CRTC type.
 
 | Machine | CRTC | R6=0 alternation (known) | R8 switches it off (the trick) |
 |---|---|---|---|
 | Four CPC 464 | type 0 | yes | **yes, on all four** |
-| CPC 464, later cost-reduced board | type 1, UM6845R | no, solid border | no |
+| Two CPC 464, one with the later cost-reduced board, one rebuilt as a portable | type 1, UM6845R | no, solid border | no, on both |
 | CPC 664 | type 2, MC6845 | yes | **no** |
 
 ![The same control tests on CRTC types 0, 1 and 2](images/types.jpg)
@@ -163,8 +163,8 @@ nothing on type 2. The window made with R6 works on both, as 18.3.2 of the compe
 
 Type 2 accepts one-line frames only under conditions (12.4, 15.6). In both emulators the original short example loses the picture there, so we did not
 run the original programs on the real CPC 664. Instead there is a version that respects the conditions, [jobs/type2.py](jobs/type2.py): R9 goes to 1 and
-back to 0 around the end of every HSYNC. The same version also ran on one of the type 0 machines, and the rows for types 0 and 2 both show it, so the
-difference is the chip and not the program. The type 1 machine ran only the original control tests (windows two characters further to the left).
+back to 0 around the end of every HSYNC. The same version also ran on a type 0 and a type 1 machine. All three rows of the picture show this one
+program, so the difference is the chip and not the program.
 
 ---
 
@@ -303,7 +303,7 @@ example, 2 control tests, 3 light beam, 4 control tests in a form that also runs
 
 ## Limits
 
-- **Type 0 only.** Four CPCs with type 0 show the effect; the one with type 1 and the one with type 2 do not. Types 3 and 4 are untested; from the
+- **Type 0 only.** Four CPCs with type 0 show the effect; the two with type 1 and the one with type 2 do not. Types 3 and 4 are untested; from the
   compendium, they have skew, but no R6 conflict during the line.
 - Type 0 covers two chips, HD6845S and UM6845. The compendium says that they behave alike (4.2). Which of them is in our four CPCs was not
   checked, so it may be only one of the two.

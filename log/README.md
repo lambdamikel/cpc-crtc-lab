@@ -118,6 +118,12 @@ Machine: Schneider CPC 464, BASIC 1.0, PARADOS 1.1 in ROM 7, LambdaSpeak AI card
   The same controls in the emulators set to type 1 (log/cpc5/controls-real-amspirit-acedl.png; rows: CPC 5, AMSpiriT Lite 1.16.0, ACE-DL 9 Dec 2026): AMSpiriT
   agrees with CPC 5 in all six, down to the short dashed line in 05. ACE-DL agrees in 01, 02 and 03; in 00, 04 and 05 its border also covers the lines below,
   where CPC 5 and AMSpiriT show the picture and the text again.
+- **CPC 464 portable, another CPC 464 of LambdaMikel with a built-in LCD, CRTC type 1, UM6845R (2026-12-19).** The LCD stayed blue at first, so the tests were shown on the
+  same CRT monitor as before. The same ROM; pictures in log/cpc464-lcd. Card bytes all good, type values as CPC 5. Key 4 (jobs/type2.py, the first time on type 1,
+  run twice): 00, 04, 05, 06 all border, 05 with the short dashed line that CPC 5 also has; 01 and 02 solid border from the window's left edge to the end of the line;
+  03 plain picture. Original controls (key 2): as CPC 5 in all six. Light beam: the whole screen in the beam's changing colour. The short example was not run.
+  Later the LCD came back, and key 4 ran on it once more (lcd-00 to 06): the same result. It holds the one-line frames without a jump; only when one setup
+  changes to the next it loses sync for a moment.
 - **CPC 664 of LambdaMikel, CRTC type 2, MC6845 (2026-12-19).** Type values 00 0066 06 06 FF FF 00 00 (R3=0 still gives an HSYNC). Card bytes all good.
   The type 0 programs lose the picture on type 2 (seen in two emulators, so not run here): one-line frames need C9<>R9 on the last character of every HSYNC, and
   the short example's HSYNC runs over into C0=0 (compendium 12.4, 15.6). jobs/type2.py takes care of both; it is key 4 of the test ROM and runs on types 0, 1 and 2.
